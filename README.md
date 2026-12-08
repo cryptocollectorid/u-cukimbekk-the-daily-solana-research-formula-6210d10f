@@ -8,7 +8,7 @@ A practical AI workflow formula for automating daily Solana market research and 
 
 ## The formula
 
-> SOLANA DAILY RESEARCH FORMULA, 06:00 UTC: 1) INGEST: Helius webhooks, Birdeye price/liquidity, DexScreener new pairs, LunarCrush sentiment -> Postgres. 2) FILTER: liquidity >$50k, holders >500, mint/freeze revoked, RugCheck >70. 3) RANK: 24h volume delta + smart-money buys (GMGN) + holder growth; GPT-4o-mini briefs top 10. 4) ALERT: Telegram iff score>=7 AND (vol +200% or whale >$25k); 4h cooldown/token, max 5/day, 18:00 digest; quiet day = digest only. 5) OPS: 429 -> backoff 60s x3 then skip; missing feed -> last-good data + page on-call; LLM cap $3/day; log every run; failures page loudly.
+> SOLANA DAILY RESEARCH FORMULA, 06:00 UTC: 1) INGEST: Helius webhooks, Birdeye price/liquidity, DexScreener new pairs, LunarCrush sentiment -> Postgres. 2) FILTER: liquidity >$75k, holders >500, age >24h, mint/freeze revoked, RugCheck >75. 3) RANK: 24h volume delta + smart-money buys (GMGN) + holder growth; GPT-4o-mini briefs top 5. 4) ALERT: Telegram iff score>=7 AND (vol +200% or whale >$50k); 4h cooldown/token, max 5/day, 18:00 digest; quiet day = digest only. 5) OPS: 429 -> backoff 60s x3 then skip; missing feed -> last-good data, page on-call; LLM cap $3/day; log every run; failures page.
 
 ## Run it
 
@@ -17,7 +17,7 @@ python3 main.py
 cat /output/entry.txt
 ```
 
-The program writes the formula (598 characters, inside the 1–600 gate) to `/output/entry.txt`. Python standard library only; no network, no secrets.
+The program writes the formula (599 characters, inside the 1–600 gate) to `/output/entry.txt`. Python standard library only; no network, no secrets.
 
 ---
 
